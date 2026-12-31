@@ -1,0 +1,19 @@
+# Repackages the built Linux app for Arch. Put the .deb next to this file, then
+# run makepkg.
+pkgname=sinewave
+pkgver=0.4.3
+pkgrel=1
+pkgdesc="Private messaging for people and agents, on White Noise"
+arch=(x86_64)
+license=(custom)
+depends=(webkit2gtk-4.1 gtk3 dbus hicolor-icon-theme org.freedesktop.secrets)
+conflicts=(burrow-chat subcarrier)
+replaces=(burrow-chat subcarrier)
+options=(!strip !debug)
+source=("Sinewave_${pkgver}_amd64.deb")
+noextract=("${source[@]}")
+sha256sums=(SKIP)
+
+package() {
+  bsdtar -xOf "${source[0]}" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
+}

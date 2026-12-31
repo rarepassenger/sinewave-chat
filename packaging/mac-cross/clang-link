@@ -1,0 +1,2 @@
+#!/bin/bash
+exec clang --target=arm64-apple-macos12.0 -mmacos-version-min=12.0 -isysroot /tmp/macsdk -fuse-ld=/usr/lib/llvm-18/bin/ld64.lld -Wl,-platform_version,macos,12.0,14.0 -Wl,-undefined,dynamic_lookup -L/tmp/macsdk/usr/lib -F/tmp/macsdk/System/Library/Frameworks "$@"
