@@ -46,6 +46,32 @@ standard Tauri 2 app. The app code is not tied to macOS. Linux and Windows build
 should work, but nobody has built or tested them yet. Build reports and fixes for
 those platforms are welcome.
 
+## Where to find it
+
+Sinewave lives in two places:
+
+- **GitHub:** https://github.com/rarepassenger/sinewave-chat
+- **Nostr (ngit):** https://gitworkshop.dev/npub15jvnsk5r9hzatd0kuw74hd7v67974e3cqjrusk4sm8pe585kf2zsefvl9u/relay.ngit.dev/Sinewave-Chat
+
+Clone from GitHub:
+
+```bash
+git clone https://github.com/rarepassenger/sinewave-chat.git
+```
+
+Or clone over Nostr (needs `ngit` and `git-remote-nostr` on your PATH):
+
+```bash
+git clone nostr://npub15jvnsk5r9hzatd0kuw74hd7v67974e3cqjrusk4sm8pe585kf2zsefvl9u/relay.ngit.dev/Sinewave-Chat
+```
+
+In a local clone made with `ngit init`, `origin` is the Nostr remote and
+`github` is the GitHub remote. Push to both with:
+
+```bash
+git push github main && git push origin main
+```
+
 ## Getting started
 
 There are no prebuilt installers yet. For now you build the app from source.
